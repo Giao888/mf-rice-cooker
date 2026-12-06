@@ -8,13 +8,13 @@ stewer, a baker, and a keeper of warm dinners.
 import os
 
 TEXT = (
-    "I've been waiting years to say this: I am not a one-trick pot "
-    "\u2014 I steam, I stew, I bake, I keep your dinner warm while you "
-    "decide what to order instead."
+    "I've waited years to say this: I'm no one-trick pot \u2014 I "
+    "steam, I stew, I bake, and keep dinner warm while you decide "
+    "what to order instead."
 )
 
 OUTPUT_NAME = "entry.txt"
-MAX_CHARS = 280
+MAX_CHARS = 140
 
 
 def entry_text():
