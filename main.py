@@ -1,47 +1,46 @@
-"""Entry for make.fun's 'What Your Rice Cooker Has Been Waiting to Say'.
+"""What Your Rice Cooker Has Been Waiting to Say — make.fun entry.
 
-The whole entry is the single line in TEXT below: the rice cooker's
-long-awaited confession — not a one-trick pot, but a steamer, a
-stewer, a baker, and a keeper of warm dinners.
+Years on the counter, silent. The cooker's confession is one line:
+not a one-trick pot at all, but a steamer, a stewer, a baker, and
+the keeper of warm dinners. Running this program finally says it,
+into entry.txt in the harness output folder.
 """
 
 import os
 
-TEXT = (
-    "I've waited years to say this: I'm no one-trick pot \u2014 I "
-    "steam, I stew, I bake, and keep dinner warm while you decide "
-    "what to order instead."
+CONFESSION = (
+    "I've waited years to say this: I'm no one-trick pot "
+    "\u2014 I steam, I stew, I bake, and keep dinner warm "
+    "while you decide what to order instead."
 )
 
-OUTPUT_NAME = "entry.txt"
-MAX_CHARS = 140
+CAP = 140
+OUT_NAME = "entry.txt"
 
 
-def entry_text():
-    """Return the entry line exactly as it should be read by the judges."""
-    return TEXT
+def confession():
+    """Return the cooker's line, measured against the 140 gate.
+
+    It watched every takeaway menu you ever ordered from; the
+    least the gate can do is let it finish its sentence.
+    """
+    if not 1 <= len(CONFESSION) <= CAP:
+        raise ValueError("confession must fit the 140-character gate")
+    return CONFESSION
 
 
-def write_entry(directory):
-    """Write the entry line into a fresh entry.txt inside directory."""
-    text = entry_text()
-    if not 1 <= len(text) <= MAX_CHARS:
-        raise ValueError(
-            "entry must be 1 to %d characters, got %d" % (MAX_CHARS, len(text))
-        )
-    if not text.strip():
-        raise ValueError("entry must not be only whitespace")
-    path = os.path.join(directory, OUTPUT_NAME)
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(text)
+def say_it(folder):
+    """Write the confession to entry.txt in folder, no newline added."""
+    os.makedirs(folder, exist_ok=True)
+    target = os.path.join(folder, OUT_NAME)
+    with open(target, "w", encoding="utf-8", newline="") as handle:
+        handle.write(confession())
 
 
 def main():
-    # The harness points MAKEFUN_OUTPUT_DIR at the folder it reads back;
-    # /output is only the local fallback for running the file by hand.
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    write_entry(out)
+    # MAKEFUN_OUTPUT_DIR is set by the harness; /output is only the
+    # fallback for running this file by hand.
+    say_it(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
 
 
 if __name__ == "__main__":
